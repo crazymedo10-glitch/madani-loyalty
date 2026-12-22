@@ -1,4 +1,4 @@
-<!doctype html>
+!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -61,6 +61,13 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 <button id="adminSignIn">دخول لوحة الإدارة</button><div id="adminStatus" class="status hidden"></div>
 </section>
 
+<section class="card" id="adminLogin">
+<h2>دخول الإدارة</h2>
+<div class="field"><label for="adminEmail">البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد المسجل للإدارة"></div>
+<div class="field"><label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password"></div>
+<button id="adminSignIn">دخول لوحة الإدارة</button><div id="adminStatus" class="status hidden"></div>
+</section>
+ 
 <section class="card hidden" id="adminPanel">
 <div class="topline"><h2>لوحة الإدارة</h2><button id="adminLogout" class="secondary">خروج</button></div>
 <p class="hint">سجّل الختم بعد اكتمال الطلب فقط. كل طلب يحتاج رقم طلب فريداً لمنع احتساب الطلب مرتين. إدارة الصلاحيات المعروضة تحتاج قواعد Firestore قبل السماح بدخول حسابات أخرى.</p>
@@ -115,11 +122,9 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 <div class="topline"><h3>سجل العمليات</h3><button id="refreshHistory" class="secondary">تحديث السجل</button></div>
 <div id="historyList">لا توجد بيانات محمّلة.</div>
 </div>
-<hr><button id="backup" class="secondary">تنزيل نسخة احتياطية كاملة JSON</button>
-<p class="small">النسخة الاحتياطية تشمل العملاء والبطاقات وسجل العمليات. احتفظ بها في مكان آمن.</p>
-</section>
-<div class="footer">مدني إكسبريس © بطاقة الولاء الرقمية</div>
 </main>
+
+
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
@@ -170,7 +175,7 @@ function renderCustomer(){
  $('tierText').textContent='مستوى عضويتك: '+(c.tier||'أساسية')+' — راجع الإدارة لمعرفة مزايا العضوية.';
  $('myReferralCode').textContent=c.referralCode||'لا يوجد كود بعد';
  $('copyReferral').onclick=()=>navigator.clipboard.writeText(c.referralCode||'').then(()=>alert('تم نسخ كود الدعوة')).catch(()=>alert('تعذر النسخ'));
- loadCustomerNotices(c.phone||'').catch(()=>{$('customerNotifications').textContent='تعذر تحميل الإشعارات.'});
+ loadCustomerNotices(c.cardCode).catch(()=>{$('customerNotifications').textContent='تعذر تحميل الإشعارات.'});
  loadReferralCount(c.phone||'').catch(()=>{});
  $('customerQr').innerHTML='';
  const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data='+encodeURIComponent('https://crazymedo10-glitch.github.io/madani-loyalty/?card='+c.cardCode);
@@ -213,11 +218,12 @@ $('addCustomer').onclick=async()=>{
   batch.set(ref,{name,phone,stamps:0,redeemed:0,completedOrders:0,cardCode,createdAt:serverTimestamp(),tier:'أساسية',referralCode:ownReferral,invitedBy:referrerPhone});
   batch.set(doc(db,'cards',cardCode),{name,stamps:0,redeemed:0,tier:'أساسية',createdAt:serverTimestamp()});
   addEvent(batch,'customer_created_'+safeId(phone)+'_'+Date.now(),{type:'customer_created',phone,name,description:'إضافة عميل جديد'});
-  await batch.commit();show('adminWorkStatus','تمت إضافة العميل. رمز البطاقة: '+cardCode+' — انسخه واحفظه للعميل.','ok');
-  $('newName').value='';$('newPhone').value='';$('newReferral').value='';await loadCustomers();
+  await batch.commit();show('adminWorkStatus','تمت إضافة العميل. رمز البطاقة: '+cardCode+' — انسخه وأرسله للعميل.','ok');
+  $('newName').value='';$('newPhone').value='';$('newReferral').value='';await loadCustomers();await loadHistory();await loadReferrals();
  }catch(e){show('adminWorkStatus',e.message||'تعذرت إضافة العميل.','error')}
 };
- async function loadCustomers(){
+ 
+async function loadCustomers(){
  const snap=await getDocs(collection(db,'customers'));allCustomers=snap.docs.map(d=>({id:d.id,...d.data()}));renderCustomers();
  let stamps=0,rewards=0,orders=0;
  allCustomers.forEach(c=>{stamps+=Number(c.stamps||0);rewards+=Number(c.redeemed||0);orders+=Number(c.completedOrders||0)});
@@ -310,7 +316,9 @@ document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{
 });
 $('refreshCustomers').onclick=()=>loadCustomers().catch(e=>show('adminWorkStatus',e.message,'error'));
 $('refreshHistory').onclick=()=>loadHistory().catch(e=>show('adminWorkStatus',e.message,'error'));
- // Role-based admin workspace. Roles are stored in Firestore; security rules must enforce them server-side.
+
+
+// Role-based admin workspace. Roles are stored in Firestore; security rules must enforce them server-side.
 let currentRole='admin';
 function roleCan(role,action){
  const map={admin:['all'],manager:['all'],employee:['customers','stamps','history'],courier:['read_orders']};
@@ -360,13 +368,52 @@ $('referralSearch').addEventListener('input',async()=>{
 $('noticeTarget').onchange=()=>{$('noticePhoneWrap').style.display=$('noticeTarget').value==='single'?'block':'none'};
 $('sendNotice').onclick=async()=>{
  try{
-  const title=$('noticeTitle').value.trim(),body=$('noticeBody').value.trim(),target=$('noticeTarget').value,phone=target==='single'?normalizePhone($('noticePhone').value):'';
+  const title=$('noticeTitle').value.trim();
+  const body=$('noticeBody').value.trim();
+  const target=$('noticeTarget').value;
+  const phone=target==='single'?normalizePhone($('noticePhone').value):'';
   if(!title||!body)throw new Error('أدخل عنوان الإشعار ونصه.');
-  const noticeId='notice_'+Date.now();
-  await setDoc(doc(db,'notifications',noticeId),{title,body,target,phone,createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});
-  show('noticeStatus','تم حفظ الإشعار. سيظهر داخل بطاقات العملاء عند فتحها.','ok');
-  $('noticeTitle').value='';$('noticeBody').value='';await loadNotices();
- }catch(e){show('noticeStatus',e.message||'تعذر حفظ الإشعار.','error')}
+
+  let recipients=[];
+  if(target==='all'){
+   const snap=await getDocs(collection(db,'customers'));
+   recipients=snap.docs.map(d=>({id:d.id,...d.data()}));
+  }else{
+   const customerSnap=await getDoc(doc(db,'customers',phone));
+   if(!customerSnap.exists())throw new Error('العميل غير موجود. تأكد من رقم الهاتف.');
+   recipients=[{id:customerSnap.id,...customerSnap.data()}];
+  }
+
+  recipients=recipients.filter(c=>c.cardCode);
+  if(!recipients.length)throw new Error('لا توجد بطاقات صالحة لإرسال الإشعار إليها.');
+
+  const noticeId=doc(collection(db,'notifications')).id;
+  await setDoc(doc(db,'notifications',noticeId),{
+   title,body,target,phone,
+   createdAt:serverTimestamp(),
+   createdBy:auth.currentUser.uid,
+   recipientCount:recipients.length
+  });
+
+  // تقسيم الإرسال إلى دفعات لتجنب حد Firestore البالغ 500 عملية لكل Batch.
+  for(let i=0;i<recipients.length;i+=450){
+   const batch=writeBatch(db);
+   const group=recipients.slice(i,i+450);
+   group.forEach(c=>{
+    batch.set(doc(db,'customerNotifications',c.cardCode,'items',noticeId),{
+     title,body,createdAt:serverTimestamp(),noticeId
+    });
+   });
+   await batch.commit();
+  }
+
+  show('noticeStatus','تم إرسال الإشعار داخل بطاقات '+recipients.length+' عميل.','ok');
+  $('noticeTitle').value='';
+  $('noticeBody').value='';
+  await loadNotices();
+ }catch(e){
+  show('noticeStatus',e.message||'تعذر إرسال الإشعار.','error');
+ }
 };
 async function loadNotices(){
  const snap=await getDocs(query(collection(db,'notifications'),orderBy('createdAt','desc'),limit(100)));
@@ -374,11 +421,21 @@ async function loadNotices(){
  snap.forEach(d=>{const v=d.data(),row=document.createElement('div');row.className='event';const b=document.createElement('b');b.textContent=v.title||'إشعار';const p=document.createElement('div');p.textContent=(v.body||'')+' — '+(v.target==='all'?'كل العملاء':v.phone);row.append(b,p);box.append(row)});
  if(!snap.size)box.textContent='لا توجد إشعارات مرسلة.';
 }
-async function loadCustomerNotices(phone){
- const snap=await getDocs(collection(db,'notifications'));const rows=snap.docs.map(d=>d.data()).filter(n=>n.target==='all'||n.phone===phone).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
- const box=$('customerNotifications');box.innerHTML='';
- if(!rows.length){box.textContent='لا توجد إشعارات حالياً.';return}
- rows.slice(0,20).forEach(n=>{const item=document.createElement('div');item.className='event';const b=document.createElement('b');b.textContent=n.title||'إشعار';const p=document.createElement('div');p.textContent=n.body||'';item.append(b,p);box.append(item)});
+async function loadCustomerNotices(cardCode){
+ const box=$('customerNotifications');
+ box.textContent='جاري تحميل الإشعارات...';
+ if(!cardCode)throw new Error('رمز البطاقة غير متوفر.');
+ const noticesRef=collection(db,'customerNotifications',cardCode,'items');
+ const snap=await getDocs(query(noticesRef,orderBy('createdAt','desc'),limit(20)));
+ box.innerHTML='';
+ if(!snap.size){box.textContent='لا توجد إشعارات حالياً.';return}
+ snap.forEach(d=>{
+  const n=d.data(),item=document.createElement('div');item.className='event';
+  const b=document.createElement('b');b.textContent=n.title||'إشعار';
+  const p=document.createElement('div');p.textContent=n.body||'';
+  const time=document.createElement('div');time.className='small';time.textContent=dateText(n.createdAt);
+  item.append(b,p,time);box.append(item);
+ });
 }
 async function loadReferralCount(phone){
  const snap=await getDocs(query(collection(db,'referrals'),where('referrerPhone','==',phone)));
