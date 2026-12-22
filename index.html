@@ -85,7 +85,7 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 <div class="footer">مدني إكسبريس © بطاقة الولاء الرقمية</div>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
@@ -134,9 +134,14 @@ function renderCustomer(){
  const ready=count>=5;$('progressText').textContent=ready?'اكتملت 5 طلبات — الخصم جاهز للاستخدام.':'أنجزت '+count+' من 5 طلبات مكتملة.';
  $('discountMessage').classList.toggle('hidden',!ready);
  $('tierText').textContent='مستوى عضويتك: '+(c.tier||'أساسية')+' — راجع الإدارة لمعرفة مزايا العضوية.';
- $('customerQr').innerHTML='';if(window.QRCode)new QRCode($('customerQr'),{text:c.cardCode,width:180,height:180,colorDark:'#0756a5',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+ $('customerQr').innerHTML='';
+ const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data='+encodeURIComponent('https://crazymedo10-glitch.github.io/madani-loyalty/?card='+c.cardCode);
+ const qrImg=document.createElement('img');qrImg.src=qrUrl;qrImg.alt='رمز QR لبطاقة مدني إكسبريس';qrImg.width=220;qrImg.height=220;qrImg.style='display:block;margin:10px auto;max-width:100%;height:auto';
+ qrImg.onerror=()=>{$('customerQr').textContent='تعذر تحميل رمز QR. تأكد من اتصال الإنترنت ثم أعد فتح البطاقة.'};$('customerQr').append(qrImg);
 }
 $('customerLogout').onclick=()=>{currentCustomer=null;$('customerCard').classList.add('hidden');$('cardCode').value='';hide('customerStatus')};
+const qrCardCode=new URLSearchParams(location.search).get('card');
+if(qrCardCode){$('cardCode').value=qrCardCode;setTimeout(()=>$('showCard').click(),250)}
 
 $('adminSignIn').onclick=async()=>{
  try{const cred=await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPassword').value);
