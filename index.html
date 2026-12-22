@@ -41,6 +41,16 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 <div class="status" id="progressText"></div><div id="discountMessage" class="status ok hidden">🎉 مبروك! خصم 50% على رسوم التوصيل متاح ليك.</div>
 <div class="qrbox"><div id="customerQr"></div><b>رمز بطاقتك QR</b><span class="small">اعرضه للموظف للتحقق من البطاقة.</span></div>
 <div class="status" id="tierText"></div>
+<div class="card" style="margin-top:12px">
+<h3>دعوة الأصدقاء 💙</h3>
+<p class="small">شارك كود دعوتك مع أصحابك. سجّلوا الكود عند التواصل مع الإدارة.</p>
+<div class="topline"><b id="myReferralCode">—</b><button id="copyReferral" class="secondary">نسخ كود الدعوة</button></div>
+<div id="referralCount" class="small"></div>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>إشعارات مدني إكسبريس 🔔</h3>
+<div id="customerNotifications" class="small">لا توجد إشعارات حالياً.</div>
+</div>
 <button id="customerLogout" class="secondary">إخفاء البطاقة</button>
 </section>
 
@@ -53,7 +63,7 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 
 <section class="card hidden" id="adminPanel">
 <div class="topline"><h2>لوحة الإدارة</h2><button id="adminLogout" class="secondary">خروج</button></div>
-<p class="hint">سجّل الختم بعد اكتمال الطلب فقط. كل طلب يحتاج رقم طلب فريداً لمنع احتساب الطلب مرتين.</p>
+<p class="hint">سجّل الختم بعد اكتمال الطلب فقط. كل طلب يحتاج رقم طلب فريداً لمنع احتساب الطلب مرتين. إدارة الصلاحيات المعروضة تحتاج قواعد Firestore قبل السماح بدخول حسابات أخرى.</p>
 <div class="stats">
 <div class="stat"><b id="statCustomers">0</b><span>العملاء</span></div>
 <div class="stat"><b id="statStamps">0</b><span>الأختام الحالية</span></div>
@@ -61,11 +71,12 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 <div class="stat"><b id="statRewards">0</b><span>الخصومات المستخدمة</span></div>
 </div>
 <div class="tabs">
-<button class="active" data-tab="customersTab">العملاء</button><button data-tab="reportsTab">التقارير</button><button data-tab="historyTab">السجل</button>
+<button class="active" data-tab="customersTab">العملاء</button><button data-tab="reportsTab">التقارير</button><button data-tab="historyTab">السجل</button><button data-tab="staffTab">الصلاحيات</button><button data-tab="referralsTab">الدعوات</button><button data-tab="notifyTab">الإشعارات</button>
 </div>
 <div id="customersTab">
 <h3>إضافة عميل</h3>
 <div class="grid"><div class="field"><label for="newName">اسم العميل</label><input id="newName" placeholder="اسم العميل"></div><div class="field"><label for="newPhone">رقم الهاتف</label><input id="newPhone" inputmode="tel" placeholder="09xxxxxxxx أو 01xxxxxxxx"></div></div>
+<div class="field"><label for="newReferral">كود دعوة الصديق (اختياري)</label><input id="newReferral" placeholder="كود دعوة العميل"></div>
 <button id="addCustomer">إضافة عميل وإنشاء QR</button><div id="adminWorkStatus" class="status hidden"></div>
 <hr><div class="topline"><h3>العملاء المسجلون</h3><button id="refreshCustomers" class="secondary">تحديث</button></div><input id="customerSearch" placeholder="ابحث بالاسم أو رقم الهاتف" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px">
 <div id="customersList"></div>
@@ -74,6 +85,31 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 <h3>التقارير والإحصائيات</h3><div class="grid"><div class="stat"><b id="todayOrders">0</b><span>طلبات اليوم</span></div><div class="stat"><b id="monthOrders">0</b><span>طلبات الشهر</span></div><div class="stat"><b id="todayRewards">0</b><span>خصومات اليوم</span></div><div class="stat"><b id="monthRewards">0</b><span>خصومات الشهر</span></div></div>
 <p class="small">تعتمد هذه الأرقام على سجل العمليات المتاح في loyaltyEvents. السجل يبدأ من تاريخ تفعيل تسجيل الأحداث، ولا ينشئ تواريخ قديمة للعمليات السابقة.</p>
 <button id="exportCsv" class="secondary">تصدير تقرير CSV</button>
+</div>
+<div id="staffTab" class="hidden">
+<h3>إدارة الصلاحيات</h3>
+<p class="small">أضف حساب Firebase Auth باستخدام UID الخاص به. المدير يدير النظام، الموظف يسجل الطلبات ويضيف الأختام، والمندوب يطّلع على بيانات التشغيل المحدودة.</p>
+<div class="field"><label for="staffUid">UID حساب المستخدم</label><input id="staffUid" placeholder="ألصق UID من Firebase Authentication"></div>
+<div class="field"><label for="staffRole">الدور</label><select id="staffRole"><option value="employee">موظف</option><option value="courier">مندوب</option><option value="manager">مدير</option></select></div>
+<button id="saveStaff">حفظ الصلاحية</button><div id="staffStatus" class="status hidden"></div>
+<div id="staffList"></div>
+<p class="small">تنبيه أمني: تسجيل الدور هنا لا يكفي وحده لحماية قاعدة البيانات. يجب نشر قواعد Firestore التي تتحقق من الدور قبل إعطاء حسابات أخرى صلاحية الاستخدام.</p>
+</div>
+<div id="referralsTab" class="hidden">
+<h3>نظام دعوة الأصدقاء</h3>
+<p class="small">اكتب كود الدعوة عند إضافة عميل جديد لتسجيل صاحب الدعوة. لا يتم منح مكافأة تلقائياً؛ الإدارة تراجع الدعوة أولاً.</p>
+<div class="field"><label for="referralSearch">ابحث بكود الدعوة أو رقم العميل</label><input id="referralSearch" placeholder="كود الدعوة أو الهاتف"></div>
+<div id="referralList"></div>
+</div>
+<div id="notifyTab" class="hidden">
+<h3>إرسال إشعار للعملاء</h3>
+<div class="field"><label for="noticeTitle">عنوان الإشعار</label><input id="noticeTitle" placeholder="مثلاً: عرض جديد من مدني إكسبريس"></div>
+<div class="field"><label for="noticeBody">نص الإشعار</label><input id="noticeBody" placeholder="اكتب رسالة قصيرة للعملاء"></div>
+<div class="field"><label for="noticeTarget">المستلمون</label><select id="noticeTarget"><option value="all">كل العملاء</option><option value="single">عميل محدد</option></select></div>
+<div class="field" id="noticePhoneWrap" style="display:none"><label for="noticePhone">رقم هاتف العميل</label><input id="noticePhone" placeholder="رقم العميل المسجل"></div>
+<button id="sendNotice">حفظ وإرسال الإشعار داخل البطاقات</button><div id="noticeStatus" class="status hidden"></div>
+<div id="noticeList"></div>
+<p class="small">هذه النسخة تعرض الإشعارات داخل بطاقة العميل بعد فتحها. إشعارات الهاتف الفورية (Push) تحتاج إعداد Firebase Cloud Messaging وملف Service Worker ومفتاح VAPID.</p>
 </div>
 <div id="historyTab" class="hidden">
 <div class="topline"><h3>سجل العمليات</h3><button id="refreshHistory" class="secondary">تحديث السجل</button></div>
@@ -84,12 +120,10 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);colo
 </section>
 <div class="footer">مدني إكسبريس © بطاقة الولاء الرقمية</div>
 </main>
-
-
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp,writeBatch,query,orderBy,limit,runTransaction} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp,writeBatch,query,orderBy,limit,runTransaction,where} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const firebaseConfig={apiKey:'AIzaSyAhbnE2ZTp-q85qS1CuW2ZcCkb2RMgNJ2s',authDomain:'madani-loyalty.firebaseapp.com',projectId:'madani-loyalty',storageBucket:'madani-loyalty.firebasestorage.app',messagingSenderId:'189701106366',appId:'1:189701106366:web:dde574da8f6b68749cccef'};
 const ADMIN_UID='esrbYp3hV2Mm0GCOw6nE0HuNMnI3',app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -134,6 +168,10 @@ function renderCustomer(){
  const ready=count>=5;$('progressText').textContent=ready?'اكتملت 5 طلبات — الخصم جاهز للاستخدام.':'أنجزت '+count+' من 5 طلبات مكتملة.';
  $('discountMessage').classList.toggle('hidden',!ready);
  $('tierText').textContent='مستوى عضويتك: '+(c.tier||'أساسية')+' — راجع الإدارة لمعرفة مزايا العضوية.';
+ $('myReferralCode').textContent=c.referralCode||'لا يوجد كود بعد';
+ $('copyReferral').onclick=()=>navigator.clipboard.writeText(c.referralCode||'').then(()=>alert('تم نسخ كود الدعوة')).catch(()=>alert('تعذر النسخ'));
+ loadCustomerNotices(c.phone||'').catch(()=>{$('customerNotifications').textContent='تعذر تحميل الإشعارات.'});
+ loadReferralCount(c.phone||'').catch(()=>{});
  $('customerQr').innerHTML='';
  const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data='+encodeURIComponent('https://crazymedo10-glitch.github.io/madani-loyalty/?card='+c.cardCode);
  const qrImg=document.createElement('img');qrImg.src=qrUrl;qrImg.alt='رمز QR لبطاقة مدني إكسبريس';qrImg.width=220;qrImg.height=220;qrImg.style='display:block;margin:10px auto;max-width:100%;height:auto';
@@ -162,15 +200,24 @@ $('addCustomer').onclick=async()=>{
   const phone=normalizePhone($('newPhone').value),name=$('newName').value.trim();if(!name)throw new Error('أدخل اسم العميل.');
   const ref=doc(db,'customers',phone),old=await getDoc(ref);if(old.exists())throw new Error('العميل مسجل مسبقاً.');
   const cardCode=makeCardCode(),batch=writeBatch(db);
-  batch.set(ref,{name,phone,stamps:0,redeemed:0,completedOrders:0,cardCode,createdAt:serverTimestamp(),tier:'أساسية',referralCode:makeCardCode().slice(0,10)});
+  const ownReferral=makeCardCode().slice(0,10),usedReferral=$('newReferral').value.trim().toUpperCase();
+  let referrerPhone='';
+  if(usedReferral){
+   const all=await getDocs(collection(db,'customers'));
+   const referrer=all.docs.find(d=>(d.data().referralCode||'').toUpperCase()===usedReferral);
+   if(!referrer)throw new Error('كود الدعوة غير موجود.');
+   if(referrer.id===phone)throw new Error('لا يمكن استخدام كود دعوتك لنفسك.');
+   referrerPhone=referrer.id;
+   batch.set(doc(db,'referrals','ref_'+safeId(phone)),{referrerPhone,invitedPhone:phone,invitedName:name,code:usedReferral,status:'pending',createdAt:serverTimestamp()});
+  }
+  batch.set(ref,{name,phone,stamps:0,redeemed:0,completedOrders:0,cardCode,createdAt:serverTimestamp(),tier:'أساسية',referralCode:ownReferral,invitedBy:referrerPhone});
   batch.set(doc(db,'cards',cardCode),{name,stamps:0,redeemed:0,tier:'أساسية',createdAt:serverTimestamp()});
   addEvent(batch,'customer_created_'+safeId(phone)+'_'+Date.now(),{type:'customer_created',phone,name,description:'إضافة عميل جديد'});
-  await batch.commit();show('adminWorkStatus','تمت إضافة العميل. رمز البطاقة: '+cardCode+' — انسخه وأرسله للعميل.','ok');
-  $('newName').value='';$('newPhone').value='';await loadCustomers();await loadHistory();
+  await batch.commit();show('adminWorkStatus','تمت إضافة العميل. رمز البطاقة: '+cardCode+' — انسخه واحفظه للعميل.','ok');
+  $('newName').value='';$('newPhone').value='';$('newReferral').value='';await loadCustomers();
  }catch(e){show('adminWorkStatus',e.message||'تعذرت إضافة العميل.','error')}
 };
-
-async function loadCustomers(){
+ async function loadCustomers(){
  const snap=await getDocs(collection(db,'customers'));allCustomers=snap.docs.map(d=>({id:d.id,...d.data()}));renderCustomers();
  let stamps=0,rewards=0,orders=0;
  allCustomers.forEach(c=>{stamps+=Number(c.stamps||0);rewards+=Number(c.redeemed||0);orders+=Number(c.completedOrders||0)});
@@ -255,17 +302,94 @@ function renderReports(){
 }
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
- ['customersTab','reportsTab','historyTab'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab));
+ ['customersTab','reportsTab','historyTab','staffTab','referralsTab','notifyTab'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab));
  if(btn.dataset.tab==='historyTab')renderHistory();
+ if(btn.dataset.tab==='staffTab')loadStaff().catch(e=>show('staffStatus',e.message,'error'));
+ if(btn.dataset.tab==='referralsTab')loadReferrals().catch(e=>{ $('referralList').textContent=e.message; });
+ if(btn.dataset.tab==='notifyTab')loadNotices().catch(e=>{ $('noticeList').textContent=e.message; });
 });
 $('refreshCustomers').onclick=()=>loadCustomers().catch(e=>show('adminWorkStatus',e.message,'error'));
 $('refreshHistory').onclick=()=>loadHistory().catch(e=>show('adminWorkStatus',e.message,'error'));
+ // Role-based admin workspace. Roles are stored in Firestore; security rules must enforce them server-side.
+let currentRole='admin';
+function roleCan(role,action){
+ const map={admin:['all'],manager:['all'],employee:['customers','stamps','history'],courier:['read_orders']};
+ return (map[role]||[]).includes('all')||(map[role]||[]).includes(action);
+}
+async function loadStaff(){
+ const snap=await getDocs(collection(db,'staffRoles'));
+ const box=$('staffList');box.innerHTML='';
+ if(!snap.size){box.textContent='لا توجد حسابات إضافية مسجلة.';return}
+ snap.forEach(d=>{
+  const v=d.data(),row=document.createElement('div');row.className='event';
+  const label=document.createElement('b');label.textContent=(v.role==='manager'?'مدير':v.role==='employee'?'موظف':'مندوب')+' — '+d.id;
+  const del=document.createElement('button');del.className='danger';del.textContent='حذف الصلاحية';del.onclick=async()=>{if(confirm('حذف صلاحية هذا الحساب؟')){await (await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js')).deleteDoc(doc(db,'staffRoles',d.id));loadStaff()}};
+  row.append(label,del);box.append(row);
+ });
+}
+$('saveStaff').onclick=async()=>{
+ try{
+  const uid=$('staffUid').value.trim(),role=$('staffRole').value;
+  if(!uid)throw new Error('أدخل UID أولاً.');
+  if(uid===ADMIN_UID)throw new Error('لا يمكن تغيير صلاحية حساب المدير الأساسي.');
+  await setDoc(doc(db,'staffRoles',uid),{role,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid});
+  show('staffStatus','تم حفظ الدور. انشر قواعد Firestore المقيّدة قبل استخدام الحساب.','ok');$('staffUid').value='';await loadStaff();
+ }catch(e){show('staffStatus',e.message||'تعذر حفظ الصلاحية.','error')}
+};
+async function loadReferrals(){
+ const snap=await getDocs(query(collection(db,'referrals'),orderBy('createdAt','desc'),limit(300)));
+ const box=$('referralList');box.innerHTML='';
+ if(!snap.size){box.textContent='لا توجد دعوات مسجلة حتى الآن.';return}
+ snap.forEach(d=>{
+  const v=d.data(),row=document.createElement('div');row.className='event';
+  const title=document.createElement('b');title.textContent=(v.invitedName||'عميل جديد')+' — '+(v.status==='pending'?'بانتظار المراجعة':v.status==='approved'?'معتمدة':'مرفوضة');
+  const detail=document.createElement('div');detail.textContent='صاحب الدعوة: '+(v.referrerPhone||'—')+' | العميل المدعو: '+(v.invitedPhone||'—')+' | الكود: '+(v.code||'');
+  const approve=document.createElement('button');approve.textContent='اعتماد الدعوة';approve.onclick=async()=>{await updateDoc(doc(db,'referrals',d.id),{status:'approved',reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});loadReferrals()};
+  const reject=document.createElement('button');reject.className='secondary';reject.textContent='رفض';reject.onclick=async()=>{await updateDoc(doc(db,'referrals',d.id),{status:'rejected',reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});loadReferrals()};
+  row.append(title,detail,approve,reject);box.append(row);
+ });
+}
+$('referralSearch').addEventListener('input',async()=>{
+ const q=$('referralSearch').value.trim().toLowerCase();
+ if(!q){loadReferrals();return}
+ const snap=await getDocs(collection(db,'referrals'));const box=$('referralList');box.innerHTML='';
+ snap.docs.filter(d=>JSON.stringify(d.data()).toLowerCase().includes(q)).forEach(d=>{
+  const row=document.createElement('div');row.className='event';row.textContent=JSON.stringify(d.data());box.append(row);
+ });
+});
+$('noticeTarget').onchange=()=>{$('noticePhoneWrap').style.display=$('noticeTarget').value==='single'?'block':'none'};
+$('sendNotice').onclick=async()=>{
+ try{
+  const title=$('noticeTitle').value.trim(),body=$('noticeBody').value.trim(),target=$('noticeTarget').value,phone=target==='single'?normalizePhone($('noticePhone').value):'';
+  if(!title||!body)throw new Error('أدخل عنوان الإشعار ونصه.');
+  const noticeId='notice_'+Date.now();
+  await setDoc(doc(db,'notifications',noticeId),{title,body,target,phone,createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});
+  show('noticeStatus','تم حفظ الإشعار. سيظهر داخل بطاقات العملاء عند فتحها.','ok');
+  $('noticeTitle').value='';$('noticeBody').value='';await loadNotices();
+ }catch(e){show('noticeStatus',e.message||'تعذر حفظ الإشعار.','error')}
+};
+async function loadNotices(){
+ const snap=await getDocs(query(collection(db,'notifications'),orderBy('createdAt','desc'),limit(100)));
+ const box=$('noticeList');box.innerHTML='';
+ snap.forEach(d=>{const v=d.data(),row=document.createElement('div');row.className='event';const b=document.createElement('b');b.textContent=v.title||'إشعار';const p=document.createElement('div');p.textContent=(v.body||'')+' — '+(v.target==='all'?'كل العملاء':v.phone);row.append(b,p);box.append(row)});
+ if(!snap.size)box.textContent='لا توجد إشعارات مرسلة.';
+}
+async function loadCustomerNotices(phone){
+ const snap=await getDocs(collection(db,'notifications'));const rows=snap.docs.map(d=>d.data()).filter(n=>n.target==='all'||n.phone===phone).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ const box=$('customerNotifications');box.innerHTML='';
+ if(!rows.length){box.textContent='لا توجد إشعارات حالياً.';return}
+ rows.slice(0,20).forEach(n=>{const item=document.createElement('div');item.className='event';const b=document.createElement('b');b.textContent=n.title||'إشعار';const p=document.createElement('div');p.textContent=n.body||'';item.append(b,p);box.append(item)});
+}
+async function loadReferralCount(phone){
+ const snap=await getDocs(query(collection(db,'referrals'),where('referrerPhone','==',phone)));
+ $('referralCount').textContent='عدد الدعوات المسجلة: '+snap.size;
+}
 
 $('backup').onclick=async()=>{
  try{
-  const [cs,cards,es]=await Promise.all([getDocs(collection(db,'customers')),getDocs(collection(db,'cards')),getDocs(collection(db,'loyaltyEvents'))]);
+  const [cs,cards,es,rs,ns,ss]=await Promise.all([getDocs(collection(db,'customers')),getDocs(collection(db,'cards')),getDocs(collection(db,'loyaltyEvents')),getDocs(collection(db,'referrals')),getDocs(collection(db,'notifications')),getDocs(collection(db,'staffRoles'))]);
   const clean=s=>s.docs.map(d=>({id:d.id,...d.data(),createdAt:d.data().createdAt?.toDate?.().toISOString()||null,updatedAt:d.data().updatedAt?.toDate?.().toISOString()||null,lastRedeemedAt:d.data().lastRedeemedAt?.toDate?.().toISOString()||null}));
-  const data={customers:clean(cs),cards:clean(cards),events:clean(es),exportedAt:new Date().toISOString()};
+  const data={customers:clean(cs),cards:clean(cards),events:clean(es),referrals:clean(rs),notifications:clean(ns),staffRoles:clean(ss),exportedAt:new Date().toISOString()};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='madani-express-loyalty-backup.json';a.click();URL.revokeObjectURL(url);
   show('adminWorkStatus','تم تنزيل النسخة الاحتياطية للعملاء والبطاقات والسجل.','ok');
  }catch(e){show('adminWorkStatus',e.message||'تعذر إنشاء النسخة الاحتياطية.','error')}
