@@ -1,43 +1,275 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0756a5"><title>مدني إكسبريس | بطاقة الولاء</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0756a5">
+<title>مدني إكسبريس | برنامج الولاء</title>
 <style>
-:root{--blue:#0756a5;--blue2:#0b75d1;--pale:#eaf4ff;--ink:#15324d;--muted:#64778b;--line:#d8e6f4;--green:#13834b;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf4ff,#f8fbff 45%,#fff);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}.wrap{max-width:900px;margin:auto;padding:20px 14px 40px}.brand{text-align:center;padding:12px 8px 20px}.brand .bike{font-size:34px}.brand h1{color:var(--blue);margin:5px 0;font-size:27px}.brand p{margin:0;color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 8px 28px #124b7b0d}.card h2{margin:0 0 8px;color:var(--blue);font-size:21px}.intro{color:var(--muted);line-height:1.7}.reward{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;text-align:center;border-radius:17px;padding:17px;margin:17px 0}.reward strong{display:block;font-size:36px}.reward span{font-size:14px}.field{margin:13px 0}.field label{display:block;font-weight:650;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid #c7d8e8;border-radius:12px;font-size:16px;outline:none}.field input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #0b75d122}button{border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin:4px 0}button.secondary{background:#eaf4ff;color:var(--blue);border:1px solid #cfe2f7}button.danger{background:#a52a2a}.hint,.small{font-size:13px;color:var(--muted);line-height:1.7}.hidden{display:none!important}.status{padding:11px 13px;border-radius:11px;background:#f1f6fb;margin:12px 0;line-height:1.6;white-space:pre-wrap}.status.error{background:#fff0ef;color:var(--red)}.status.ok{background:#eaf8f0;color:#12663c}.stamp-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}.stamp{width:48px;height:48px;border-radius:50%;border:2px dashed #8bb6dc;display:grid;place-items:center;color:#6d91b2;font-size:22px}.stamp.done{background:var(--blue);color:#fff;border:2px solid var(--blue)}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.customer{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.customer .actions{display:flex;gap:5px;flex-wrap:wrap}.customer .actions button{margin:0}.pill{background:var(--pale);color:var(--blue);border-radius:99px;padding:5px 10px;font-size:12px}.footer{text-align:center;color:#8293a4;font-size:12px;padding:15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:#f1f7fd;border:1px solid var(--line);padding:13px;border-radius:13px;text-align:center}.stat b{display:block;color:var(--blue);font-size:25px}.event{border-bottom:1px solid var(--line);padding:11px 2px}.event:last-child{border:0}.event b{color:var(--blue)}@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:17px}.brand h1{font-size:24px}}
-</style></head>
+:root{--blue:#0756a5;--blue2:#0b75d1;--pale:#eaf4ff;--ink:#15324d;--muted:#64778b;--line:#d8e6f4;--green:#13834b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf4ff,#f8fbff 45%,#fff);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:18px 13px 40px}.brand{text-align:center;padding:12px 8px 18px}.bike{font-size:34px}.brand h1{color:var(--blue);margin:5px 0;font-size:27px}.brand p{margin:0;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;margin:13px 0;box-shadow:0 8px 28px #124b7b0d}.card h2{margin:0 0 9px;color:var(--blue);font-size:21px}.intro,.hint{color:var(--muted);line-height:1.7}.reward{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;text-align:center;border-radius:16px;padding:16px;margin:15px 0}.reward strong{display:block;font-size:34px}
+.field{margin:12px 0}.field label{display:block;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #c7d8e8;border-radius:11px;font-size:16px;background:white;color:var(--ink)}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-size:14px;font-weight:700;cursor:pointer;margin:4px 0}button.secondary{background:#eaf4ff;color:var(--blue);border:1px solid #cfe2f7}button.danger{background:#a52a2a}button:disabled{opacity:.5;cursor:not-allowed}
+.status{padding:11px 13px;border-radius:10px;background:#f1f6fb;margin:11px 0;line-height:1.6;white-space:pre-wrap}.status.error{background:#fff0ef;color:var(--red)}.status.ok{background:#eaf8f0;color:#12663c}.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:13px 0}.stat{background:#f1f7fd;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}.stat b{display:block;color:var(--blue);font-size:24px}.small{font-size:12px;color:var(--muted);line-height:1.7}.pill{background:var(--pale);color:var(--blue);border-radius:99px;padding:5px 10px;font-size:12px}
+.stamp-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:17px 0}.stamp{width:45px;height:45px;border-radius:50%;border:2px dashed #8bb6dc;display:grid;place-items:center;color:#6d91b2;font-size:21px}.stamp.done{background:var(--blue);color:white;border:2px solid var(--blue)}
+.progress{height:12px;background:#e7eff7;border-radius:99px;overflow:hidden;margin:10px 0}.progress>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));width:0;transition:width .2s}
+.customer{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{margin:0}.event{border-bottom:1px solid var(--line);padding:10px 2px}.event b{color:var(--blue)}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:#f8fbff;border:1px solid var(--line);border-radius:14px;margin:12px auto;max-width:240px}.qrbox canvas,.qrbox img{max-width:190px!important;height:auto!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#eaf4ff;color:var(--blue)}.tabs button.active{background:var(--blue);color:white}
+.footer{text-align:center;color:#8293a4;font-size:12px;padding:15px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:15px}.brand h1{font-size:24px}}
+</style>
+</head>
 <body><main class="wrap">
 <header class="brand"><div class="bike">🚴</div><h1>مدني إكسبريس</h1><p>مدني كلها تحت خدمتنا</p></header>
-<section class="card" id="customerLogin"><h2>برنامج الولاء | بطاقة العميل المميز</h2><p class="intro">أهلاً بيك 💙 اجمع 5 طلبات مكتملة واحصل على خصم 50% من رسوم التوصيل. استخدم الرمز الخاص المستلم من الإدارة لعرض بطاقتك.</p><div class="reward"><strong>50% خصم</strong><span>على رسوم التوصيل بعد إكمال 5 طلبات</span></div><h3>اعرض بطاقتك</h3><div class="field"><label for="cardCode">رمز بطاقتك الخاص</label><input id="cardCode" autocomplete="off" autocapitalize="characters" placeholder="أدخل الرمز المستلم من مدني إكسبريس"></div><button id="showCard">عرض البطاقة</button><div id="customerStatus" class="status hidden"></div><p class="hint">لو ما عندك رمز، تواصل مع مدني إكسبريس عبر واتساب لإنشاء بطاقتك.</p></section>
-<section class="card hidden" id="customerCard"><div class="topline"><h2>بطاقة العميل المميز</h2><span class="pill">مدني إكسبريس 💙</span></div><h3 id="customerName">أهلاً بيك</h3><div class="small" id="customerPhone"></div><div class="stamp-row" id="stamps"></div><div class="status" id="progressText"></div><div id="discountMessage" class="status ok hidden">🎉 مبروك! خصم 50% على رسوم التوصيل متاح ليك.</div><button id="customerLogout" class="secondary">تسجيل الخروج</button></section>
-<section class="card" id="adminLogin"><h2>دخول الإدارة</h2><div class="field"><label for="adminEmail">البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد المسجل للإدارة"></div><div class="field"><label for="adminPassword">كلمة مرور الإدارة</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></div><button id="adminSignIn">دخول لوحة الإدارة</button><div id="adminStatus" class="status hidden"></div></section>
-<section class="card hidden" id="adminPanel"><div class="topline"><h2>لوحة الإدارة</h2><button id="adminLogout" class="secondary">خروج</button></div><p class="hint">أضف العملاء وسجّل الختم بعد اكتمال الطلب فقط. بعد 5 أختام يمكن اعتماد خصم 50% من رسوم التوصيل.</p>
-<h3>الإحصائيات</h3><div class="stats"><div class="stat"><b id="statCustomers">0</b><span>العملاء</span></div><div class="stat"><b id="statStamps">0</b><span>الأختام الحالية</span></div><div class="stat"><b id="statOrders">0</b><span>الطلبات المسجلة</span></div><div class="stat"><b id="statRewards">0</b><span>الخصومات المستخدمة</span></div></div>
-<div class="grid"><div class="field"><label for="newName">اسم العميل</label><input id="newName" placeholder="اسم العميل"></div><div class="field"><label for="newPhone">رقم الهاتف</label><input id="newPhone" inputmode="tel" placeholder="09xxxxxxxx"></div></div><button id="addCustomer">إضافة عميل</button><div id="adminWorkStatus" class="status hidden"></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="topline"><h3>العملاء المسجلون</h3><button id="refreshCustomers" class="secondary">تحديث القائمة</button></div><div id="customersList"></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="topline"><h3>سجل الطلبات والأختام والمكافآت</h3><button id="refreshHistory" class="secondary">تحديث السجل</button></div><p class="hint">يعرض السجل العمليات التي تتم بعد تحديث النظام فقط. العمليات السابقة لا تتوفر لها تواريخ تاريخية.</p><div id="historyList"><p class="small">لا توجد بيانات محمّلة.</p></div><button id="backup" class="secondary">تنزيل نسخة احتياطية JSON</button></section>
-<div class="footer">مدني إكسبريس © بطاقة الولاء الرقمية</div></main>
+
+<section class="card" id="customerLogin">
+<h2>برنامج الولاء | بطاقة العميل المميز</h2>
+<p class="intro">اجمع 5 طلبات مكتملة واحصل على خصم 50% من رسوم التوصيل. أدخل رمز بطاقتك لعرض تقدمك ورمز QR الخاص بك.</p>
+<div class="reward"><strong>50% خصم</strong><span>على رسوم التوصيل بعد إكمال 5 طلبات</span></div>
+<div class="field"><label for="cardCode">رمز البطاقة</label><input id="cardCode" autocomplete="off" autocapitalize="characters" placeholder="أدخل الرمز المستلم من الإدارة"></div>
+<button id="showCard">عرض البطاقة</button><div id="customerStatus" class="status hidden"></div>
+</section>
+
+<section class="card hidden" id="customerCard">
+<div class="topline"><h2>بطاقة العميل المميز</h2><span class="pill">مدني إكسبريس 💙</span></div>
+<h3 id="customerName">أهلاً بيك</h3><div class="small" id="customerPhone"></div>
+<div class="stamp-row" id="stamps"></div><div class="progress"><div id="customerProgress"></div></div>
+<div class="status" id="progressText"></div><div id="discountMessage" class="status ok hidden">🎉 مبروك! خصم 50% على رسوم التوصيل متاح ليك.</div>
+<div class="qrbox"><div id="customerQr"></div><b>رمز بطاقتك QR</b><span class="small">اعرضه للموظف للتحقق من البطاقة.</span></div>
+<div class="status" id="tierText"></div>
+<button id="customerLogout" class="secondary">إخفاء البطاقة</button>
+</section>
+
+<section class="card" id="adminLogin">
+<h2>دخول الإدارة</h2>
+<div class="field"><label for="adminEmail">البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد المسجل للإدارة"></div>
+<div class="field"><label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password"></div>
+<button id="adminSignIn">دخول لوحة الإدارة</button><div id="adminStatus" class="status hidden"></div>
+</section>
+
+<section class="card hidden" id="adminPanel">
+<div class="topline"><h2>لوحة الإدارة</h2><button id="adminLogout" class="secondary">خروج</button></div>
+<p class="hint">سجّل الختم بعد اكتمال الطلب فقط. كل طلب يحتاج رقم طلب فريداً لمنع احتساب الطلب مرتين.</p>
+<div class="stats">
+<div class="stat"><b id="statCustomers">0</b><span>العملاء</span></div>
+<div class="stat"><b id="statStamps">0</b><span>الأختام الحالية</span></div>
+<div class="stat"><b id="statOrders">0</b><span>الطلبات المسجلة</span></div>
+<div class="stat"><b id="statRewards">0</b><span>الخصومات المستخدمة</span></div>
+</div>
+<div class="tabs">
+<button class="active" data-tab="customersTab">العملاء</button><button data-tab="reportsTab">التقارير</button><button data-tab="historyTab">السجل</button>
+</div>
+<div id="customersTab">
+<h3>إضافة عميل</h3>
+<div class="grid"><div class="field"><label for="newName">اسم العميل</label><input id="newName" placeholder="اسم العميل"></div><div class="field"><label for="newPhone">رقم الهاتف</label><input id="newPhone" inputmode="tel" placeholder="09xxxxxxxx أو 01xxxxxxxx"></div></div>
+<button id="addCustomer">إضافة عميل وإنشاء QR</button><div id="adminWorkStatus" class="status hidden"></div>
+<hr><div class="topline"><h3>العملاء المسجلون</h3><button id="refreshCustomers" class="secondary">تحديث</button></div><input id="customerSearch" placeholder="ابحث بالاسم أو رقم الهاتف" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px">
+<div id="customersList"></div>
+</div>
+<div id="reportsTab" class="hidden">
+<h3>التقارير والإحصائيات</h3><div class="grid"><div class="stat"><b id="todayOrders">0</b><span>طلبات اليوم</span></div><div class="stat"><b id="monthOrders">0</b><span>طلبات الشهر</span></div><div class="stat"><b id="todayRewards">0</b><span>خصومات اليوم</span></div><div class="stat"><b id="monthRewards">0</b><span>خصومات الشهر</span></div></div>
+<p class="small">تعتمد هذه الأرقام على سجل العمليات المتاح في loyaltyEvents. السجل يبدأ من تاريخ تفعيل تسجيل الأحداث، ولا ينشئ تواريخ قديمة للعمليات السابقة.</p>
+<button id="exportCsv" class="secondary">تصدير تقرير CSV</button>
+</div>
+<div id="historyTab" class="hidden">
+<div class="topline"><h3>سجل العمليات</h3><button id="refreshHistory" class="secondary">تحديث السجل</button></div>
+<div id="historyList">لا توجد بيانات محمّلة.</div>
+</div>
+<hr><button id="backup" class="secondary">تنزيل نسخة احتياطية كاملة JSON</button>
+<p class="small">النسخة الاحتياطية تشمل العملاء والبطاقات وسجل العمليات. احتفظ بها في مكان آمن.</p>
+</section>
+<div class="footer">مدني إكسبريس © بطاقة الولاء الرقمية</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp,writeBatch,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp,writeBatch,query,orderBy,limit,runTransaction} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
 const firebaseConfig={apiKey:'AIzaSyAhbnE2ZTp-q85qS1CuW2ZcCkb2RMgNJ2s',authDomain:'madani-loyalty.firebaseapp.com',projectId:'madani-loyalty',storageBucket:'madani-loyalty.firebasestorage.app',messagingSenderId:'189701106366',appId:'1:189701106366:web:dde574da8f6b68749cccef'};
-const ADMIN_UID='esrbYp3hV2Mm0GCOw6nE0HuNMnI3',app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let currentCustomer=null;
-const $=id=>document.getElementById(id);function show(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='status '+type;e.classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
-function normalizePhone(v){let n=v.replace(/[\s()-]/g,'');if(n.startsWith('+'))return n;if(n.startsWith('00249'))return '+'+n.slice(2);if(n.startsWith('249'))return '+'+n;if(n.startsWith('09'))return '+249'+n.slice(1);if(n.startsWith('9')&&n.length===9)return '+249'+n;throw new Error('أدخل رقم سوداني صحيح بصيغة 09xxxxxxxx')}
-function makeCardCode(){const bytes=new Uint8Array(10);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
-function eventRef(){return doc(collection(db,'loyaltyEvents'))}function addEvent(batch,data){batch.set(eventRef(),{...data,createdAt:serverTimestamp()})}
-$('showCard').onclick=async()=>{try{const code=$('cardCode').value.trim().toUpperCase().replace(/\s/g,'');if(!/^[A-F0-9]{20}$/.test(code))throw new Error('تأكد من إدخال رمز البطاقة كاملاً.');const snap=await getDoc(doc(db,'cards',code));if(!snap.exists())throw new Error('الرمز غير صحيح أو البطاقة غير موجودة. راجع مدني إكسبريس.');currentCustomer={...snap.data(),cardCode:code};renderCustomer();show('customerStatus','تم عرض بطاقتك بنجاح.','ok')}catch(e){show('customerStatus',e.message||'تعذر عرض البطاقة.','error')}};
-function renderCustomer(){const c=currentCustomer;$('customerCard').hidden=false;$('customerName').textContent=c.name||'عميل مدني إكسبريس';$('customerPhone').textContent='رمز البطاقة: '+c.cardCode;const count=Math.max(0,Math.min(5,Number(c.stamps||0)));$('stamps').innerHTML='';for(let i=0;i<5;i++){const s=document.createElement('div');s.className='stamp'+(i<count?' done':'');s.textContent=i<count?'✓':'☆';$('stamps').appendChild(s)}const ready=count>=5;$('progressText').textContent=ready?'اكتملت 5 طلبات — الخصم جاهز للاستخدام.':'أنجزت '+count+' من 5 طلبات مكتملة.';$('discountMessage').classList.toggle('hidden',!ready)}
-$('customerLogout').onclick=()=>{currentCustomer=null;$('customerCard').hidden=true;$('cardCode').value='';hide('customerStatus')};
-$('adminSignIn').onclick=async()=>{try{const cred=await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPassword').value);if(cred.user.uid!==ADMIN_UID){await signOut(auth);throw new Error('هذا الحساب غير مصرح له بدخول لوحة الإدارة.')}show('adminStatus','تم تسجيل الدخول.','ok')}catch(e){show('adminStatus',e.message||'تعذر تسجيل الدخول.','error')}};
-onAuthStateChanged(auth,async user=>{if(user&&user.uid===ADMIN_UID){$('adminPanel').classList.remove('hidden');$('customerLogin').classList.add('hidden');$('adminLogin').classList.add('hidden');try{await loadCustomers();await loadHistory()}catch(e){show('adminWorkStatus',e.message,'error')}}else if(!user){$('adminPanel').classList.add('hidden');$('adminLogin').classList.remove('hidden');$('customerLogin').classList.remove('hidden')}});
-$('adminLogout').onclick=async()=>{await signOut(auth);$('adminPassword').value=''};
-$('addCustomer').onclick=async()=>{try{const phone=normalizePhone($('newPhone').value),name=$('newName').value.trim();if(!name)throw new Error('أدخل اسم العميل.');const ref=doc(db,'customers',phone),old=await getDoc(ref);if(old.exists())throw new Error('العميل مسجل مسبقاً.');const cardCode=makeCardCode(),batch=writeBatch(db);batch.set(ref,{name,phone,stamps:0,redeemed:0,completedOrders:0,cardCode,createdAt:serverTimestamp()});batch.set(doc(db,'cards',cardCode),{name,stamps:0,redeemed:0,createdAt:serverTimestamp()});addEvent(batch,{type:'customer_created',phone,name,description:'إضافة عميل جديد'});await batch.commit();show('adminWorkStatus','تمت إضافة العميل. رمز البطاقة: '+cardCode+' — انسخه وأرسله للعميل عبر واتساب.','ok');$('newName').value='';$('newPhone').value='';await loadCustomers();await loadHistory()}catch(e){show('adminWorkStatus',e.message||'تعذرت إضافة العميل.','error')}};
-async function loadCustomers(){const snap=await getDocs(collection(db,'customers')),list=$('customersList');list.innerHTML='';let stamps=0,rewards=0,orders=0;if(snap.empty)list.textContent='لا يوجد عملاء مسجلون حتى الآن.';snap.forEach(d=>{const c=d.data(),count=Number(c.stamps||0),redeemed=Number(c.redeemed||0);stamps+=count;rewards+=redeemed;orders+=Number(c.completedOrders??(redeemed*5+count));const row=document.createElement('div');row.className='customer';const info=document.createElement('div'),name=document.createElement('strong'),phone=document.createElement('div'),details=document.createElement('div');name.textContent=c.name||'بدون اسم';phone.className='small';phone.textContent=d.id;details.className='small';details.textContent='الأختام: '+count+' / 5 — مكافآت مستخدمة: '+redeemed+' — الرمز: '+(c.cardCode||'لم يُنشأ بعد');info.append(name,phone,details);const actions=document.createElement('div');actions.className='actions';const add=document.createElement('button');add.textContent='+ ختم';add.onclick=()=>changeStamp(d.id);actions.append(add);if(!c.cardCode){const create=document.createElement('button');create.className='secondary';create.textContent='إنشاء رمز';create.onclick=()=>createCode(d.id,c);actions.append(create)}else{const copy=document.createElement('button');copy.className='secondary';copy.textContent='نسخ الرمز';copy.onclick=()=>navigator.clipboard.writeText(c.cardCode).then(()=>show('adminWorkStatus','تم نسخ الرمز: '+c.cardCode,'ok')).catch(()=>show('adminWorkStatus','تعذر النسخ؛ الرمز ظاهر في بيانات العميل.','error'));actions.append(copy)}if(count>=5){const redeem=document.createElement('button');redeem.className='secondary';redeem.textContent='اعتماد الخصم';redeem.onclick=()=>redeemReward(d.id);actions.append(redeem)}row.append(info,actions);list.append(row)});$('statCustomers').textContent=snap.size;$('statStamps').textContent=stamps;$('statRewards').textContent=rewards;$('statOrders').textContent=orders}
-async function createCode(phone,c){try{const cardCode=makeCardCode(),batch=writeBatch(db);batch.update(doc(db,'customers',phone),{cardCode,updatedAt:serverTimestamp()});batch.set(doc(db,'cards',cardCode),{name:c.name||'عميل مدني إكسبريس',stamps:Number(c.stamps||0),redeemed:Number(c.redeemed||0),createdAt:serverTimestamp()});addEvent(batch,{type:'card_created',phone,name:c.name||'',description:'إنشاء رمز بطاقة'});await batch.commit();show('adminWorkStatus','تم إنشاء رمز البطاقة: '+cardCode+' — أرسله للعميل عبر واتساب.','ok');await loadCustomers();await loadHistory()}catch(e){show('adminWorkStatus',e.message||'تعذر إنشاء الرمز.','error')}}
-async function changeStamp(phone){try{const customerRef=doc(db,'customers',phone),snap=await getDoc(customerRef);if(!snap.exists())throw new Error('العميل غير موجود.');const c=snap.data(),count=Number(c.stamps||0);if(count>=5)throw new Error('العميل أكمل 5 أختام. اعتمد الخصم أولاً.');const batch=writeBatch(db),next=count+1;batch.update(customerRef,{stamps:next,completedOrders:Number(c.completedOrders||0)+1,updatedAt:serverTimestamp()});if(c.cardCode)batch.update(doc(db,'cards',c.cardCode),{stamps:next,updatedAt:serverTimestamp()});addEvent(batch,{type:'order_completed',phone,name:c.name||'',orderNo:Number(c.completedOrders||0)+1,stampNo:next,description:'طلب مكتمل وإضافة ختم'});await batch.commit();show('adminWorkStatus','تم تسجيل الطلب المكتمل وإضافة الختم رقم '+next+'.','ok');await loadCustomers();await loadHistory()}catch(e){show('adminWorkStatus',e.message||'تعذر تسجيل الختم.','error')}}
-async function redeemReward(phone){if(!confirm('تأكيد استخدام خصم 50% على رسوم التوصيل؟ ستبدأ دورة جديدة من 5 طلبات.'))return;try{const customerRef=doc(db,'customers',phone),snap=await getDoc(customerRef);if(!snap.exists())throw new Error('العميل غير موجود.');const c=snap.data();if(Number(c.stamps||0)<5)throw new Error('لا يمكن اعتماد الخصم قبل إكمال 5 أختام.');const batch=writeBatch(db),next=Number(c.redeemed||0)+1;batch.update(customerRef,{stamps:0,redeemed:next,lastRedeemedAt:serverTimestamp(),updatedAt:serverTimestamp()});if(c.cardCode)batch.update(doc(db,'cards',c.cardCode),{stamps:0,redeemed:next,lastRedeemedAt:serverTimestamp(),updatedAt:serverTimestamp()});addEvent(batch,{type:'reward_redeemed',phone,name:c.name||'',rewardNo:next,discountPercent:50,description:'استخدام خصم 50% على رسوم التوصيل'});await batch.commit();show('adminWorkStatus','تم اعتماد الخصم وبدء دورة جديدة.','ok');await loadCustomers();await loadHistory()}catch(e){show('adminWorkStatus',e.message||'تعذر اعتماد الخصم.','error')}}
+const ADMIN_UID='esrbYp3hV2Mm0GCOw6nE0HuNMnI3',app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let currentCustomer=null,allCustomers=[],allEvents=[];
+const $=id=>document.getElementById(id);
+function show(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='status '+type;e.classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function normalizePhone(v){
+ let n=v.replace(/[\s()-]/g,'');
+ if(n.startsWith('+'))return n;
+ if(n.startsWith('00249'))return '+'+n.slice(2);
+ if(n.startsWith('249'))return '+'+n;
+ if(n.startsWith('09')&&n.length===10)return '+249'+n.slice(1);
+ if(n.startsWith('01')&&n.length===10)return '+249'+n.slice(1);
+ if(n.startsWith('9')&&n.length===9)return '+249'+n;
+ if(n.startsWith('1')&&n.length===9)return '+249'+n;
+ throw new Error('أدخل رقم سوداني صحيحاً يبدأ بـ 09 أو 01.');
+}
+function makeCardCode(){const b=new Uint8Array(16);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function safeId(s){return s.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80)}
+function tierFor(c){const n=Number(c.completedOrders||0);return n>=50?'بلاتينية':n>=20?'ذهبية':n>=5?'فضية':'أساسية'}
 function dateText(ts){if(!ts)return'بانتظار وقت الخادم';const d=ts.toDate?ts.toDate():new Date(ts);return d.toLocaleString('ar-SD')}
-async function loadHistory(){const q=query(collection(db,'loyaltyEvents'),orderBy('createdAt','desc'),limit(100)),snap=await getDocs(q),box=$('historyList');box.innerHTML='';if(snap.empty){box.textContent='لا توجد عمليات مسجلة بعد. ستظهر هنا العمليات الجديدة.';return}snap.forEach(d=>{const e=d.data(),row=document.createElement('div');row.className='event';const title=document.createElement('b'),detail=document.createElement('div'),time=document.createElement('div');title.textContent=e.type==='order_completed'?'طلب مكتمل — ختم '+(e.stampNo||''):e.type==='reward_redeemed'?'استخدام مكافأة — خصم 50%':e.type==='customer_created'?'إضافة عميل جديد':'إنشاء بطاقة';detail.textContent=(e.name||'')+' '+(e.phone||'')+(e.orderNo?' — رقم الطلب '+e.orderNo:'')+(e.rewardNo?' — المكافأة رقم '+e.rewardNo:'');time.className='small';time.textContent=dateText(e.createdAt);row.append(title,detail,time);box.append(row)})}
-$('refreshCustomers').onclick=()=>loadCustomers().catch(e=>show('adminWorkStatus',e.message,'error'));$('refreshHistory').onclick=()=>loadHistory().catch(e=>show('adminWorkStatus',e.message,'error'));
-$('backup').onclick=async()=>{try{const [cs,es]=await Promise.all([getDocs(collection(db,'customers')),getDocs(collection(db,'loyaltyEvents'))]);const data={customers:cs.docs.map(d=>({id:d.id,...d.data()})),events:es.docs.map(d=>({id:d.id,...d.data()})),exportedAt:new Date().toISOString()},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='madani-express-loyalty-backup.json';a.click();URL.revokeObjectURL(url)}catch(e){show('adminWorkStatus',e.message||'تعذر إنشاء النسخة الاحتياطية.','error')}};
-</script></body></html>
+function eventRef(id){return doc(db,'loyaltyEvents',id)}
+function addEvent(batch,id,data){batch.set(eventRef(id),{...data,createdAt:serverTimestamp()})}
+
+$('showCard').onclick=async()=>{
+ try{
+  const code=$('cardCode').value.trim().toUpperCase().replace(/\s/g,'');
+  if(!/^(?:[A-F0-9]{20}|[A-F0-9]{32})$/.test(code))throw new Error('تأكد من إدخال رمز البطاقة كاملاً.');
+  const snap=await getDoc(doc(db,'cards',code));
+  if(!snap.exists())throw new Error('الرمز غير صحيح أو البطاقة غير موجودة.');
+  currentCustomer={...snap.data(),cardCode:code};renderCustomer();show('customerStatus','تم عرض بطاقتك بنجاح.','ok');
+ }catch(e){show('customerStatus',e.message||'تعذر عرض البطاقة.','error')}
+};
+function renderCustomer(){
+ const c=currentCustomer,count=Math.max(0,Math.min(5,Number(c.stamps||0)));
+ $('customerCard').classList.remove('hidden');$('customerName').textContent=c.name||'عميل مدني إكسبريس';
+ $('customerPhone').textContent='رقم البطاقة: '+c.cardCode.slice(0,8)+'••••';
+ $('stamps').innerHTML='';
+ for(let i=0;i<5;i++){const s=document.createElement('div');s.className='stamp'+(i<count?' done':'');s.textContent=i<count?'✓':'☆';$('stamps').append(s)}
+ $('customerProgress').style.width=(count/5*100)+'%';
+ const ready=count>=5;$('progressText').textContent=ready?'اكتملت 5 طلبات — الخصم جاهز للاستخدام.':'أنجزت '+count+' من 5 طلبات مكتملة.';
+ $('discountMessage').classList.toggle('hidden',!ready);
+ $('tierText').textContent='مستوى عضويتك: '+(c.tier||'أساسية')+' — راجع الإدارة لمعرفة مزايا العضوية.';
+ $('customerQr').innerHTML='';if(window.QRCode)new QRCode($('customerQr'),{text:c.cardCode,width:180,height:180,colorDark:'#0756a5',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+}
+$('customerLogout').onclick=()=>{currentCustomer=null;$('customerCard').classList.add('hidden');$('cardCode').value='';hide('customerStatus')};
+
+$('adminSignIn').onclick=async()=>{
+ try{const cred=await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPassword').value);
+ if(cred.user.uid!==ADMIN_UID){await signOut(auth);throw new Error('هذا الحساب غير مصرح له بدخول لوحة الإدارة.')}
+ show('adminStatus','تم تسجيل الدخول.','ok');
+ }catch(e){show('adminStatus',e.message||'تعذر تسجيل الدخول.','error')}
+};
+onAuthStateChanged(auth,async user=>{
+ if(user&&user.uid===ADMIN_UID){
+  $('adminPanel').classList.remove('hidden');$('customerLogin').classList.add('hidden');$('adminLogin').classList.add('hidden');
+  try{await loadCustomers();await loadHistory()}catch(e){show('adminWorkStatus',e.message,'error')}
+ }else if(!user){$('adminPanel').classList.add('hidden');$('adminLogin').classList.remove('hidden');$('customerLogin').classList.remove('hidden')}
+});
+$('adminLogout').onclick=async()=>{await signOut(auth);$('adminPassword').value=''};
+
+$('addCustomer').onclick=async()=>{
+ try{
+  const phone=normalizePhone($('newPhone').value),name=$('newName').value.trim();if(!name)throw new Error('أدخل اسم العميل.');
+  const ref=doc(db,'customers',phone),old=await getDoc(ref);if(old.exists())throw new Error('العميل مسجل مسبقاً.');
+  const cardCode=makeCardCode(),batch=writeBatch(db);
+  batch.set(ref,{name,phone,stamps:0,redeemed:0,completedOrders:0,cardCode,createdAt:serverTimestamp(),tier:'أساسية',referralCode:makeCardCode().slice(0,10)});
+  batch.set(doc(db,'cards',cardCode),{name,stamps:0,redeemed:0,tier:'أساسية',createdAt:serverTimestamp()});
+  addEvent(batch,'customer_created_'+safeId(phone)+'_'+Date.now(),{type:'customer_created',phone,name,description:'إضافة عميل جديد'});
+  await batch.commit();show('adminWorkStatus','تمت إضافة العميل. رمز البطاقة: '+cardCode+' — انسخه وأرسله للعميل.','ok');
+  $('newName').value='';$('newPhone').value='';await loadCustomers();await loadHistory();
+ }catch(e){show('adminWorkStatus',e.message||'تعذرت إضافة العميل.','error')}
+};
+
+async function loadCustomers(){
+ const snap=await getDocs(collection(db,'customers'));allCustomers=snap.docs.map(d=>({id:d.id,...d.data()}));renderCustomers();
+ let stamps=0,rewards=0,orders=0;
+ allCustomers.forEach(c=>{stamps+=Number(c.stamps||0);rewards+=Number(c.redeemed||0);orders+=Number(c.completedOrders||0)});
+ $('statCustomers').textContent=allCustomers.length;$('statStamps').textContent=stamps;$('statRewards').textContent=rewards;$('statOrders').textContent=orders;
+}
+function renderCustomers(){
+ const term=($('customerSearch').value||'').trim().toLowerCase(),list=$('customersList');list.innerHTML='';
+ const rows=allCustomers.filter(c=>(c.name||'').toLowerCase().includes(term)||c.id.toLowerCase().includes(term));
+ if(!rows.length){list.textContent='لا يوجد عملاء مطابقون.';return}
+ rows.forEach(c=>{
+  const row=document.createElement('div');row.className='customer';const info=document.createElement('div');
+  const name=document.createElement('strong');name.textContent=c.name||'بدون اسم';
+  const phone=document.createElement('div');phone.className='small';phone.textContent=c.id;
+  const detail=document.createElement('div');detail.className='small';detail.textContent='الأختام: '+Number(c.stamps||0)+'/5 — الطلبات: '+Number(c.completedOrders||0)+' — الخصومات: '+Number(c.redeemed||0)+' — العضوية: '+tierFor(c);
+  info.append(name,phone,detail);const actions=document.createElement('div');actions.className='actions';
+  const add=document.createElement('button');add.textContent='+ ختم';add.onclick=()=>changeStamp(c.id);actions.append(add);
+  const hist=document.createElement('button');hist.className='secondary';hist.textContent='سجل العميل';hist.onclick=()=>showCustomerHistory(c.id);actions.append(hist);
+  const copy=document.createElement('button');copy.className='secondary';copy.textContent='نسخ الرمز';copy.onclick=()=>navigator.clipboard.writeText(c.cardCode||'').then(()=>show('adminWorkStatus','تم نسخ رمز البطاقة.','ok')).catch(()=>show('adminWorkStatus','تعذر النسخ؛ افتح تفاصيل العميل في Firebase.','error'));actions.append(copy);
+  if(Number(c.stamps||0)>=5){const redeem=document.createElement('button');redeem.className='secondary';redeem.textContent='اعتماد الخصم';redeem.onclick=()=>redeemReward(c.id);actions.append(redeem)}
+  row.append(info,actions);list.append(row);
+ });
+}
+$('customerSearch').addEventListener('input',renderCustomers);
+
+async function changeStamp(phone){
+ const orderNo=prompt('أدخل رقم الطلب الفريد كما هو في سجل الطلبات:');if(!orderNo||!orderNo.trim())return;
+ const orderId='order_'+safeId(phone)+'_'+safeId(orderNo.trim());
+ try{
+  await runTransaction(db,async tx=>{
+   const eventSnap=await tx.get(eventRef(orderId));if(eventSnap.exists())throw new Error('هذا الطلب مسجل مسبقاً ولا يمكن إضافة ختم له مرة ثانية.');
+   const customerRef=doc(db,'customers',phone),cs=await tx.get(customerRef);if(!cs.exists())throw new Error('العميل غير موجود.');
+   const c=cs.data(),count=Number(c.stamps||0);if(count>=5)throw new Error('العميل أكمل 5 أختام. اعتمد الخصم أولاً.');
+   const next=count+1,orders=Number(c.completedOrders||0)+1;
+   tx.update(customerRef,{stamps:next,completedOrders:orders,updatedAt:serverTimestamp(),tier:tierFor({...c,completedOrders:orders})});
+   if(c.cardCode)tx.update(doc(db,'cards',c.cardCode),{stamps:next,tier:tierFor({...c,completedOrders:orders}),updatedAt:serverTimestamp()});
+   tx.set(eventRef(orderId),{type:'order_completed',phone,name:c.name||'',orderNo:orderNo.trim(),stampNo:next,description:'طلب مكتمل وإضافة ختم',createdAt:serverTimestamp()});
+  });
+  show('adminWorkStatus','تم تسجيل الطلب وإضافة الختم. رقم الطلب: '+orderNo,'ok');await loadCustomers();await loadHistory();
+ }catch(e){show('adminWorkStatus',e.message||'تعذر تسجيل الختم.','error')}
+}
+async function redeemReward(phone){
+ if(!confirm('تأكيد استخدام خصم 50% على رسوم التوصيل؟'))return;
+ try{
+  await runTransaction(db,async tx=>{
+   const customerRef=doc(db,'customers',phone),cs=await tx.get(customerRef);if(!cs.exists())throw new Error('العميل غير موجود.');
+   const c=cs.data();if(Number(c.stamps||0)<5)throw new Error('لا يمكن اعتماد الخصم قبل إكمال 5 أختام.');
+   const next=Number(c.redeemed||0)+1,id='reward_'+safeId(phone)+'_'+next,old=await tx.get(eventRef(id));
+   if(old.exists())throw new Error('تم تسجيل هذه المكافأة مسبقاً.');
+   tx.update(customerRef,{stamps:0,redeemed:next,lastRedeemedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   if(c.cardCode)tx.update(doc(db,'cards',c.cardCode),{stamps:0,redeemed:next,lastRedeemedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   tx.set(eventRef(id),{type:'reward_redeemed',phone,name:c.name||'',rewardNo:next,discountPercent:50,description:'استخدام خصم 50% على رسوم التوصيل',createdAt:serverTimestamp()});
+  });
+  show('adminWorkStatus','تم اعتماد الخصم وبدء دورة جديدة.','ok');await loadCustomers();await loadHistory();
+ }catch(e){show('adminWorkStatus',e.message||'تعذر اعتماد الخصم.','error')}
+}
+async function loadHistory(){
+ const q=query(collection(db,'loyaltyEvents'),orderBy('createdAt','desc'),limit(500)),snap=await getDocs(q);allEvents=snap.docs.map(d=>({id:d.id,...d.data()}));renderHistory();renderReports();
+}
+function renderHistory(filterPhone=null){
+ const box=$('historyList');box.innerHTML='';const rows=allEvents.filter(e=>!filterPhone||e.phone===filterPhone);
+ if(!rows.length){box.textContent='لا توجد عمليات لهذا العميل.';return}
+ rows.forEach(e=>{
+  const row=document.createElement('div');row.className='event';const title=document.createElement('b'),detail=document.createElement('div'),time=document.createElement('div');
+  title.textContent=e.type==='order_completed'?'طلب مكتمل — ختم '+(e.stampNo||''):e.type==='reward_redeemed'?'استخدام مكافأة — خصم 50%':e.type==='customer_created'?'إضافة عميل جديد':'إنشاء بطاقة';
+  detail.textContent=(e.name||'')+' '+(e.phone||'')+(e.orderNo?' — رقم الطلب '+e.orderNo:'')+(e.rewardNo?' — المكافأة رقم '+e.rewardNo:'');
+  time.className='small';time.textContent=dateText(e.createdAt);row.append(title,detail,time);box.append(row);
+ });
+}
+function showCustomerHistory(phone){
+ $('historyTab').classList.remove('hidden');$('customersTab').classList.add('hidden');$('reportsTab').classList.add('hidden');
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab==='historyTab'));renderHistory(phone);
+}
+function renderReports(){
+ const now=new Date(),today=now.toLocaleDateString('en-CA'),month=today.slice(0,7);
+ const dated=allEvents.filter(e=>e.createdAt);
+ const dayRows=dated.filter(e=>{const d=e.createdAt.toDate?e.createdAt.toDate():new Date(e.createdAt);return d.toLocaleDateString('en-CA')===today});
+ const monthRows=dated.filter(e=>{const d=e.createdAt.toDate?e.createdAt.toDate():new Date(e.createdAt);return d.toLocaleDateString('en-CA').slice(0,7)===month});
+ $('todayOrders').textContent=dayRows.filter(e=>e.type==='order_completed').length;
+ $('monthOrders').textContent=monthRows.filter(e=>e.type==='order_completed').length;
+ $('todayRewards').textContent=dayRows.filter(e=>e.type==='reward_redeemed').length;
+ $('monthRewards').textContent=monthRows.filter(e=>e.type==='reward_redeemed').length;
+}
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
+ ['customersTab','reportsTab','historyTab'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab));
+ if(btn.dataset.tab==='historyTab')renderHistory();
+});
+$('refreshCustomers').onclick=()=>loadCustomers().catch(e=>show('adminWorkStatus',e.message,'error'));
+$('refreshHistory').onclick=()=>loadHistory().catch(e=>show('adminWorkStatus',e.message,'error'));
+
+$('backup').onclick=async()=>{
+ try{
+  const [cs,cards,es]=await Promise.all([getDocs(collection(db,'customers')),getDocs(collection(db,'cards')),getDocs(collection(db,'loyaltyEvents'))]);
+  const clean=s=>s.docs.map(d=>({id:d.id,...d.data(),createdAt:d.data().createdAt?.toDate?.().toISOString()||null,updatedAt:d.data().updatedAt?.toDate?.().toISOString()||null,lastRedeemedAt:d.data().lastRedeemedAt?.toDate?.().toISOString()||null}));
+  const data={customers:clean(cs),cards:clean(cards),events:clean(es),exportedAt:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='madani-express-loyalty-backup.json';a.click();URL.revokeObjectURL(url);
+  show('adminWorkStatus','تم تنزيل النسخة الاحتياطية للعملاء والبطاقات والسجل.','ok');
+ }catch(e){show('adminWorkStatus',e.message||'تعذر إنشاء النسخة الاحتياطية.','error')}
+};
+$('exportCsv').onclick=()=>{
+ const rows=[['النوع','الاسم','الهاتف','رقم الطلب','الختم','التاريخ']];
+ allEvents.forEach(e=>rows.push([e.type,e.name||'',e.phone||'',e.orderNo||'',e.stampNo||'',dateText(e.createdAt)]));
+ const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='madani-loyalty-report.csv';a.click();URL.revokeObjectURL(url);
+};
+</script>
+</body></html>
